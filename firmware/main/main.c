@@ -289,8 +289,12 @@ static void print_status(void)
     wifi_ap_record_t ap;
     if (atomic_load(&s_wifi_up) && esp_wifi_sta_get_ap_info(&ap) == ESP_OK) {
         printf("  WiFi:      connected, %d dBm, channel %d\n", ap.rssi, ap.primary);
+    } else if (!s_ssid[0]) {
+        printf("  WiFi:      off, not configured\n");
+    } else if (!s_have_mac) {
+        printf("  WiFi:      off, waiting for a device on the LAN port\n");
     } else {
-        printf("  WiFi:      not connected\n");
+        printf("  WiFi:      not connected, retrying\n");
     }
     printf("  LAN:       %s\n", atomic_load(&s_eth_up) ? "link up" : "link down");
     printf("  Packets:   %u sent, %u received, %u dropped, %u WiFi logins\n",
