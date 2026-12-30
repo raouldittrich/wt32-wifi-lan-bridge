@@ -4,7 +4,7 @@ Connects **one** Ethernet device to your WiFi, transparently. The device keeps i
 
 I built it for a Logitech Squeezebox Radio using its factory 18V power supply that kept losing its connection to the music server in standby. I have a second one for my Logitech Squeezebox Boom with 12V power supply that also struggles to hold the WiFi connection. 
 
-It also suits other low-bandwidth devices with a LAN port, such as printers or gateways.
+It also suits other low-bandwidth devices with a LAN port and a power supply between 7-35V that can also power the WT32-ETH01, e.g. IP phones, scanners etc. 
 
 ![Enclosure](docs/enclosure.png)
 
